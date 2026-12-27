@@ -1,0 +1,235 @@
+{
+  "info": {
+    "name": "VentureMap - World Bank API",
+    "description": "The four requests our ETL pipeline (src/extract.py) sends to the World Bank API. Each request has tests that check the status and the shape of the answer.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://api.worldbank.org/v2"
+    },
+    {
+      "key": "countries",
+      "value": "USA;CAN;MEX;BRA;ARG;GBR;DEU;FRA;NLD;TUR;SAU;ARE;EGY;NGA;ZAF;IND;PAK;BGD;CHN;JPN;KOR;IDN;VNM;SGP;AUS"
+    },
+    {
+      "key": "startYear",
+      "value": "2015"
+    },
+    {
+      "key": "endYear",
+      "value": "2024"
+    }
+  ],
+  "item": [
+    {
+      "name": "GDP growth (NY.GDP.MKTP.KD.ZG)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 200\", function () { pm.response.to.have.status(200); });",
+              "const body = pm.response.json();",
+              "pm.test(\"Response is [metadata, observations]\", function () { pm.expect(body).to.be.an(\"array\"); pm.expect(body[0]).to.have.property(\"total\"); });",
+              "pm.test(\"Observations are present\", function () { pm.expect(body[1]).to.be.an(\"array\").that.is.not.empty; });",
+              "pm.test(\"Each observation has a country, a year and a value field\", function () { const o = body[1][0]; pm.expect(o).to.have.property(\"countryiso3code\"); pm.expect(o).to.have.property(\"date\"); pm.expect(o).to.have.property(\"value\"); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/country/{{countries}}/indicator/NY.GDP.MKTP.KD.ZG?format=json&date={{startYear}}:{{endYear}}&per_page=1000&page=1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "country",
+            "{{countries}}",
+            "indicator",
+            "NY.GDP.MKTP.KD.ZG"
+          ],
+          "query": [
+            {
+              "key": "format",
+              "value": "json"
+            },
+            {
+              "key": "date",
+              "value": "{{startYear}}:{{endYear}}"
+            },
+            {
+              "key": "per_page",
+              "value": "1000"
+            },
+            {
+              "key": "page",
+              "value": "1"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Inflation (FP.CPI.TOTL.ZG)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 200\", function () { pm.response.to.have.status(200); });",
+              "const body = pm.response.json();",
+              "pm.test(\"Response is [metadata, observations]\", function () { pm.expect(body).to.be.an(\"array\"); pm.expect(body[0]).to.have.property(\"total\"); });",
+              "pm.test(\"Observations are present\", function () { pm.expect(body[1]).to.be.an(\"array\").that.is.not.empty; });",
+              "pm.test(\"Each observation has a country, a year and a value field\", function () { const o = body[1][0]; pm.expect(o).to.have.property(\"countryiso3code\"); pm.expect(o).to.have.property(\"date\"); pm.expect(o).to.have.property(\"value\"); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/country/{{countries}}/indicator/FP.CPI.TOTL.ZG?format=json&date={{startYear}}:{{endYear}}&per_page=1000&page=1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "country",
+            "{{countries}}",
+            "indicator",
+            "FP.CPI.TOTL.ZG"
+          ],
+          "query": [
+            {
+              "key": "format",
+              "value": "json"
+            },
+            {
+              "key": "date",
+              "value": "{{startYear}}:{{endYear}}"
+            },
+            {
+              "key": "per_page",
+              "value": "1000"
+            },
+            {
+              "key": "page",
+              "value": "1"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "GDP per capita (NY.GDP.PCAP.CD)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 200\", function () { pm.response.to.have.status(200); });",
+              "const body = pm.response.json();",
+              "pm.test(\"Response is [metadata, observations]\", function () { pm.expect(body).to.be.an(\"array\"); pm.expect(body[0]).to.have.property(\"total\"); });",
+              "pm.test(\"Observations are present\", function () { pm.expect(body[1]).to.be.an(\"array\").that.is.not.empty; });",
+              "pm.test(\"Each observation has a country, a year and a value field\", function () { const o = body[1][0]; pm.expect(o).to.have.property(\"countryiso3code\"); pm.expect(o).to.have.property(\"date\"); pm.expect(o).to.have.property(\"value\"); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/country/{{countries}}/indicator/NY.GDP.PCAP.CD?format=json&date={{startYear}}:{{endYear}}&per_page=1000&page=1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "country",
+            "{{countries}}",
+            "indicator",
+            "NY.GDP.PCAP.CD"
+          ],
+          "query": [
+            {
+              "key": "format",
+              "value": "json"
+            },
+            {
+              "key": "date",
+              "value": "{{startYear}}:{{endYear}}"
+            },
+            {
+              "key": "per_page",
+              "value": "1000"
+            },
+            {
+              "key": "page",
+              "value": "1"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Internet users (IT.NET.USER.ZS)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 200\", function () { pm.response.to.have.status(200); });",
+              "const body = pm.response.json();",
+              "pm.test(\"Response is [metadata, observations]\", function () { pm.expect(body).to.be.an(\"array\"); pm.expect(body[0]).to.have.property(\"total\"); });",
+              "pm.test(\"Observations are present\", function () { pm.expect(body[1]).to.be.an(\"array\").that.is.not.empty; });",
+              "pm.test(\"Each observation has a country, a year and a value field\", function () { const o = body[1][0]; pm.expect(o).to.have.property(\"countryiso3code\"); pm.expect(o).to.have.property(\"date\"); pm.expect(o).to.have.property(\"value\"); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/country/{{countries}}/indicator/IT.NET.USER.ZS?format=json&date={{startYear}}:{{endYear}}&per_page=1000&page=1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "country",
+            "{{countries}}",
+            "indicator",
+            "IT.NET.USER.ZS"
+          ],
+          "query": [
+            {
+              "key": "format",
+              "value": "json"
+            },
+            {
+              "key": "date",
+              "value": "{{startYear}}:{{endYear}}"
+            },
+            {
+              "key": "per_page",
+              "value": "1000"
+            },
+            {
+              "key": "page",
+              "value": "1"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

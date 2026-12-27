@@ -1,6 +1,12 @@
 
 
+import os
 from pathlib import Path
+
+try:
+    from dotenv import load_dotenv
+except ImportError:                      # python-dotenv is optional: the defaults below also work without it
+    load_dotenv = None
 
 # ---------------------------------------------------------------- paths
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
@@ -8,10 +14,17 @@ DATA_DIR = PROJECT_ROOT / "data"
 REPORTS_DIR = PROJECT_ROOT / "reports"
 FRONTEND_JSON_PATH = PROJECT_ROOT / "frontend" / "public" / "data" / "venturemap.json"
 
+# ---------------------------------------------------------------- settings from .env
+# API settings are read from a local .env file (never committed to Git, see .env.example).
+# The World Bank API is open and needs no key, so .env holds the API address instead.
+# If a source that needs a key is added later, the key goes into .env in the same way.
+if load_dotenv is not None:
+    load_dotenv(PROJECT_ROOT / ".env")
+
 # ---------------------------------------------------------------- API
-API_BASE_URL = "https://api.worldbank.org/v2"
+API_BASE_URL = os.getenv("WORLD_BANK_API_URL", "https://api.worldbank.org/v2")
 SOURCE_NAME = "World Bank World Development Indicators (WDI) API"
-SOURCE_URL = "https://api.worldbank.org/v2/"
+SOURCE_URL = API_BASE_URL + "/"
 
 REQUEST_TIMEOUT_SECONDS = 30   # give up on one request after 30 s
 MAX_RETRIES = 3                # try each request up to 3 times
